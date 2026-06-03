@@ -1,11 +1,15 @@
 export * from './middlewares/current-user';
-// export * from './middlewares/require-auth.js';
-export * from './middlewares/error-handler.js'; // 🔹 Fixed
+// export * from './middlewares/require-auth';
+export * from './middlewares/error-handler'; // 🔹 Fixed
 
-export * from './errors/bad-request-error.js'; // 🔹 Fixed
-export * from './errors/custom-error.js'; // 🔹 Fixed
-export * from './errors/database-connection-error.js'; // 🔹 Fixed
-export * from './errors/not-authorized-error.js'; // 🔹 Fixed
-export * from './errors/not-found-error.js'; // 🔹 Fixed
-export * from './errors/request-validation-error.js';
-export * from './constants/auth/user.interfaces.js';
+export * from './errors/bad-request-error'; // 🔹 Fixed
+export * from './errors/custom-error'; // 🔹 Fixed
+export * from './errors/database-connection-error'; // 🔹 Fixed
+export * from './errors/not-authorized-error'; // 🔹 Fixed
+export * from './errors/not-found-error'; // 🔹 Fixed
+export * from './errors/request-validation-error';
+
+export * from './constants/auth/user.interfaces';
+
+export * from './services/authentication.service';
+

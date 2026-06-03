@@ -5,4 +5,4 @@ export interface UserDoc extends mongoose.Document {
     password: String,
 };
 
-export interface userModel extends mongoose.Model<UserDoc> {};
+export interface UserModel extends mongoose.Model<UserDoc> {};
