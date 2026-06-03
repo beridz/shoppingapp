@@ -8,3 +8,4 @@ export * from './errors/database-connection-error.js'; // 🔹 Fixed
 export * from './errors/not-authorized-error.js'; // 🔹 Fixed
 export * from './errors/not-found-error.js'; // 🔹 Fixed
 export * from './errors/request-validation-error.js';
+export * from './constants/auth/user.interfaces.js';
