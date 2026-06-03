@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import User from '../../models/user';
+import User from '../../src/models/user.js';
 import { NotAuthorizedError } from '../errors/not-authorized-error'
 
 export const requireAuth = async (req: Request, res: Response, next: NextFunction) => {
