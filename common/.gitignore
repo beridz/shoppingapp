@@ -1,2 +1,7 @@
-build 
-nodemodules
+# Block node_modules at the root AND inside any subfolders (like common/)
+node_modules/
+**/node_modules/
+
+# Block build or dist folders anywhere in the project
+build/
+**/build/
