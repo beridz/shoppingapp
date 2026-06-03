@@ -2,7 +2,7 @@
   "name": "@shoppingapp.org/common",
   "version": "1.0.22",
   "description": "",
-  "main": "/build/index.js",
+  "main": "build/index.js",
   "types": "./build/index.d.ts",
   "files": [
     "build/**/*"
