@@ -1,11 +1,12 @@
 import * as dotenv from 'dotenv';
 dotenv.config();
-console.log("NODE IS LOOKING FOR .ENV HERE:", process.cwd());
 
 import express, { type Application } from 'express';
 import cors from "cors";
 import cookieSession from 'cookie-session';
 import mongoose from 'mongoose';
+import { errorHandler } from '@shoppingapp.org/common';
+import { authRouters } from './auth/auth.routers.js';
 
 export class AppModule {
     constructor(public app: Application) {
@@ -24,6 +25,11 @@ export class AppModule {
         signed: false,
         secure: false,
         }));
+
+        app.use(authRouters);
+        app.use(errorHandler);
+
+        Object.setPrototypeOf(this, AppModule.prototype);
     };
 
     async start() {
@@ -35,15 +41,19 @@ export class AppModule {
             throw new Error('mongo_uri must be defined');
         };
 
-        try{
-            await mongoose.connect(process.env.MONGO_URI)
-        } catch (err) {
-  console.error("=== MONGO CONNECTION FAILED ===");
-  console.error(err); // 👈 This line tells us exactly what went wrong
-  console.error("===============================");
-  throw new Error('Database connection error');
-        }
+        try {
+    // 🔹 Explicitly pass the dbName option to override any hidden environment defaults
+    await mongoose.connect(process.env.MONGO_URI!, {
+        dbName: 'shopping-app-sandbox' 
+    });
+    console.log("=== CONNECTED TO SANDBOX DATABASE ===");
+    // await mongoose.connection.db.dropCollection('users');  
+} catch (err) {
+    console.error("=== MONGO CONNECTION FAILED ===");
+    throw new Error('Database connection error');
+}
 
         this.app.listen(4000, () => console.log('OK! port: 4000'))
     };
+  
 };
