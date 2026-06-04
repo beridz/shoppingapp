@@ -10,7 +10,10 @@ export * from './errors/not-found-error'; // 🔹 Fixed
 export * from './errors/request-validation-error';
 
 export * from './constants/auth/user.interfaces';
+export * from './constants/globals';
+export * from './constants/seller/product.interface';
 
 export * from './services/authentication.service';
 
-export * from './constants/globals';
+
+
