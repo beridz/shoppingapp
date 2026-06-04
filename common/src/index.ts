@@ -1,6 +1,7 @@
 export * from './middlewares/current-user';
 // export * from './middlewares/require-auth';
-export * from './middlewares/error-handler'; // 🔹 Fixed
+export * from './middlewares/error-handler';
+export * from './middlewares/uploader';
 
 export * from './errors/bad-request-error'; // 🔹 Fixed
 export * from './errors/custom-error'; // 🔹 Fixed
