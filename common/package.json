@@ -1,6 +1,6 @@
 {
   "name": "@shoppingapp.org/common",
-  "version": "1.0.28",
+  "version": "1.0.29",
   "description": "",
   "main": "build/index.js",
   "types": "./build/index.d.ts",
@@ -16,6 +16,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@shoppingapp.org/common": "^1.0.28",
     "express": "^4.18.1",
     "express-validator": "^6.14.2",
     "jsonwebtoken": "^8.5.1",
