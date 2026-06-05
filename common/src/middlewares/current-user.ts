@@ -15,7 +15,7 @@ return(req: Req, res: Response, next: NextFunction) => {
     };
 
     try {
-        const payload = (jwt.verify(req.session?.jwt, process.env.JWT_KEY!));
+        const payload = jwt.verify(req.session?.jwt, process.env.JWT_KEY!);
         req.currentUser = payload;
     } catch(err) {
         return next(err);
