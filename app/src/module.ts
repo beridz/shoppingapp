@@ -5,8 +5,9 @@ import express, { type Application } from 'express';
 import cors from "cors";
 import cookieSession from 'cookie-session';
 import mongoose from 'mongoose';
-import { errorHandler } from '@shoppingapp.org/common';
+import { currentUser, errorHandler } from '@shoppingapp.org/common';
 import { authRouters } from './auth/auth.routers.js';
+import { sellerRouters } from './seller/seller.routers.js';
 
 export class AppModule {
     constructor(public app: Application) {
@@ -26,8 +27,7 @@ export class AppModule {
         secure: false,
         }));
 
-        app.use(authRouters);
-        app.use(errorHandler);
+       
 
         Object.setPrototypeOf(this, AppModule.prototype);
     };
@@ -48,12 +48,15 @@ export class AppModule {
     });
     console.log("=== CONNECTED TO SANDBOX DATABASE ===");
     // await mongoose.connection.db.dropCollection('users');  
-} catch (err) {
-    console.error("=== MONGO CONNECTION FAILED ===");
-    throw new Error('Database connection error');
-}
-
-        this.app.listen(4000, () => console.log('OK! port: 4000'))
-    };
+    } catch (err) {
+        console.error("=== MONGO CONNECTION FAILED ===");
+        throw new Error('Database connection error');
+    }
+    this.app.use(currentUser(process.env.JWT_KEY!));
+    this.app.use(authRouters);
+    this.app.use(sellerRouters);
+    this.app.use(errorHandler);
+    this.app.listen(4000, () => console.log('OK! port: 4000'))
+        };
   
 };
